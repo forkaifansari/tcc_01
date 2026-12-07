@@ -274,32 +274,201 @@
       letter-spacing: 1px;
     }
 
-    /* Responsive */
+    /* Responsive – Phone optimized */
     @media (max-width: 640px) {
       body {
-        padding: 20px 10px;
+        padding: 12px 8px;
+        background: #1a140f;
       }
+
+      .menu-wrapper {
+        max-width: 100%;
+        box-shadow:
+          0 0 0 1px rgba(201, 162, 39, 0.35),
+          0 0 0 6px var(--cream),
+          0 0 0 7px rgba(201, 162, 39, 0.3),
+          0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+
+      .corner {
+        width: 48px;
+        height: 48px;
+        opacity: 0.7;
+      }
+      .corner-tl { top: 4px; left: 4px; }
+      .corner-tr { top: 4px; right: 4px; }
+      .corner-bl { bottom: 4px; left: 4px; }
+      .corner-br { bottom: 4px; right: 4px; }
+
       .inner {
-        padding: 24px 18px 20px;
+        padding: 28px 16px 22px;
       }
+
       h1 {
-        font-size: 1.7rem;
-        letter-spacing: 2px;
+        font-size: 1.55rem;
+        letter-spacing: 1.5px;
+        line-height: 1.25;
       }
+
       .menu-title {
-        font-size: 1.15rem;
-        letter-spacing: 5px;
+        font-size: 1.1rem;
+        letter-spacing: 4px;
+        margin: 8px 0 4px;
       }
+
+      .top-ornament {
+        margin-bottom: 6px;
+      }
+
+      .divider {
+        margin: 6px 0 2px;
+        font-size: 11px;
+      }
+
       .columns {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 6px;
+        margin-top: 16px;
       }
+
+      .section {
+        margin-bottom: 16px;
+        padding-bottom: 4px;
+      }
+
+      .section-title {
+        font-size: 1.08rem;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        background: rgba(201, 162, 39, 0.08);
+        border-radius: 4px;
+        padding-top: 5px;
+      }
+
+      .section-title::before,
+      .section-title::after {
+        display: none;
+      }
+
+      .items li {
+        font-size: 1.05rem;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(92, 64, 51, 0.08);
+      }
+
+      .items li:last-child {
+        border-bottom: none;
+      }
+
+      .item-name {
+        font-size: 1.05rem;
+        color: var(--brown);
+      }
+
+      .price {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--gold-dark);
+        min-width: 58px;
+        text-align: right;
+      }
+
+      .dots {
+        display: none;
+      }
+
       .addons-row {
         grid-template-columns: 1fr;
       }
-      .items li {
-        font-size: 0.98rem;
+
+      .full-width {
+        margin-top: 8px;
       }
+
+      footer {
+        margin-top: 18px;
+        padding-top: 16px;
+      }
+
+      .address {
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+
+      .phone {
+        font-size: 1.1rem;
+        margin-top: 2px;
+      }
+    }
+
+    /* Extra small phones */
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 1.35rem;
+      }
+      .inner {
+        padding: 24px 12px 18px;
+      }
+      .items li {
+        font-size: 1rem;
+      }
+    }
+
+    /* Category quick-jump chips (mobile) */
+    .cat-nav {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .cat-nav {
+        display: block;
+        margin: 14px -4px 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .cat-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-nav-inner {
+        display: flex;
+        gap: 8px;
+        padding: 0 4px;
+        width: max-content;
+      }
+      .cat-chip {
+        flex-shrink: 0;
+        padding: 7px 14px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: var(--brown);
+        background: rgba(201, 162, 39, 0.12);
+        border: 1px solid rgba(201, 162, 39, 0.35);
+        border-radius: 20px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.2s, color 0.2s;
+      }
+      .cat-chip:active,
+      .cat-chip:hover {
+        background: var(--gold);
+        color: #fff;
+        border-color: var(--gold);
+      }
+    }
+
+    /* Smooth scroll for jump links */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Offset for sticky header feel when jumping */
+    .section {
+      scroll-margin-top: 12px;
     }
 
     /* Print styles */
@@ -312,6 +481,9 @@
         box-shadow: none;
         border-width: 6px;
         max-width: 100%;
+      }
+      .cat-nav {
+        display: none !important;
       }
     }
   </style>
@@ -402,10 +574,29 @@
         </div>
       </header>
 
+      <!-- Category quick-jump (mobile only) -->
+      <nav class="cat-nav" aria-label="Menu categories">
+        <div class="cat-nav-inner">
+          <a class="cat-chip" href="#maggie">Maggie</a>
+          <a class="cat-chip" href="#sandwich">Sandwich</a>
+          <a class="cat-chip" href="#pizza">Pizza</a>
+          <a class="cat-chip" href="#pasta">Pasta</a>
+          <a class="cat-chip" href="#fries">Fries</a>
+          <a class="cat-chip" href="#nachos">Nachos</a>
+          <a class="cat-chip" href="#beverages">Beverages</a>
+          <a class="cat-chip" href="#bhel">Bhel</a>
+          <a class="cat-chip" href="#snacks">Snacks</a>
+          <a class="cat-chip" href="#pavbhaji">Pav Bhaji</a>
+          <a class="cat-chip" href="#vrat">Vrat Special</a>
+          <a class="cat-chip" href="#other">Other</a>
+          <a class="cat-chip" href="#addons">Add Ons</a>
+        </div>
+      </nav>
+
       <div class="columns">
         <!-- LEFT COLUMN -->
         <div class="left">
-          <div class="section">
+          <div class="section" id="maggie">
             <h2 class="section-title">Maggie</h2>
             <ul class="items">
               <li><span class="item-name">Masala Maggie</span><span class="dots"></span><span class="price">50/-</span></li>
@@ -415,7 +606,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="sandwich">
             <h2 class="section-title">Sandwich</h2>
             <ul class="items">
               <li><span class="item-name">Cheese Corn Sandwich</span><span class="dots"></span><span class="price">70/-</span></li>
@@ -424,7 +615,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="pizza">
             <h2 class="section-title">Pizza</h2>
             <ul class="items">
               <li><span class="item-name">Cheese Corn</span><span class="dots"></span><span class="price">120/-</span></li>
@@ -433,7 +624,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="pasta">
             <h2 class="section-title">Pasta</h2>
             <ul class="items">
               <li><span class="item-name">Magic Pasta</span><span class="dots"></span><span class="price">80/-</span></li>
@@ -444,7 +635,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="fries">
             <h2 class="section-title">Fries</h2>
             <ul class="items">
               <li><span class="item-name">Salted Fries</span><span class="dots"></span><span class="price">70/-</span></li>
@@ -453,7 +644,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="nachos">
             <h2 class="section-title">Nachos</h2>
             <ul class="items">
               <li><span class="item-name">Loaded Nachos</span><span class="dots"></span><span class="price">80/-</span></li>
@@ -463,7 +654,7 @@
 
         <!-- RIGHT COLUMN -->
         <div class="right">
-          <div class="section">
+          <div class="section" id="beverages">
             <h2 class="section-title">Beverages</h2>
             <ul class="items">
               <li><span class="item-name">Hot Tea</span><span class="dots"></span><span class="price">15/-</span></li>
@@ -474,7 +665,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="bhel">
             <h2 class="section-title">Bhel</h2>
             <ul class="items">
               <li><span class="item-name">Murra Bhel</span><span class="dots"></span><span class="price">40/-</span></li>
@@ -482,14 +673,14 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="snacks">
             <h2 class="section-title">Snacks</h2>
             <ul class="items">
               <li><span class="item-name">Vada Pav</span><span class="dots"></span><span class="price">30/-</span></li>
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="pavbhaji">
             <h2 class="section-title">Pav Bhaji</h2>
             <ul class="items">
               <li><span class="item-name">Pav Bhaji</span><span class="dots"></span><span class="price">90/-</span></li>
@@ -498,7 +689,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="vrat">
             <h2 class="section-title">Vrat Special</h2>
             <ul class="items">
               <li><span class="item-name">Sabu Dana Vada</span><span class="dots"></span><span class="price">60/plate</span></li>
@@ -508,7 +699,7 @@
             </ul>
           </div>
 
-          <div class="section">
+          <div class="section" id="other">
             <h2 class="section-title">Other</h2>
             <ul class="items">
               <li><span class="item-name">Matar Kachori</span><span class="dots"></span><span class="price">25/plate</span></li>
@@ -520,7 +711,7 @@
 
       <!-- Add-ons full width -->
       <div class="full-width">
-        <div class="section">
+        <div class="section" id="addons">
           <h2 class="section-title">Add Ons</h2>
           <div class="addons-row">
             <ul class="items">
